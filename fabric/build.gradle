@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'dev.architectury.loom'
+    id 'architectury-plugin'
+    id 'maven-publish'
+}
+
+base {
+    archivesName = "${rootProject.mod_id}_${rootProject.minecraft_version}_fabric+${rootProject.mod_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+repositories {
+    maven { url = "https://maven.parchmentmc.org" }
+    maven { url = "https://maven.architectury.dev" }
+}
+
+configurations {
+    common
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentFabric.extendsFrom common
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version_min", rootProject.minecraft_version_min
+    inputs.property "minecraft_version_max", rootProject.minecraft_version_max
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+               "minecraft_version_min": rootProject.minecraft_version_min,
+               "minecraft_version_max": rootProject.minecraft_version_max
+    }
+}
+
+dependencies {
+    common(project(path: ':common', configuration: 'namedElements'))
+
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${rootProject.parchment_minecraft_version}:${rootProject.parchment_mappings_version}@zip")
+    }
+
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+    modImplementation "dev.architectury:architectury-fabric:${rootProject.architectury_version}"
+}
+
+def commonTransformed = project(':common').tasks.named('transformProductionFabric')
+
+tasks.named('jar', Jar) {
+    dependsOn commonTransformed
+    from commonTransformed.flatMap { it.archiveFile }.map { zipTree(it) }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.named('remapJar').configure {
+    archiveFileName = "${rootProject.mod_id}_${rootProject.minecraft_version}_fabric+${rootProject.mod_version}.jar"
+}

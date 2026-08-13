@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'dev.architectury.loom'
+    id 'architectury-plugin'
+    id 'maven-publish'
+}
+
+base {
+    archivesName = "${rootProject.mod_id}_${rootProject.minecraft_version}_neoforge+${rootProject.mod_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+architectury {
+    platformSetupLoomIde()
+    neoForge()
+}
+
+repositories {
+    maven { url = "https://maven.parchmentmc.org" }
+    maven { url = "https://maven.neoforged.net/releases" }
+    maven { url = "https://maven.architectury.dev" }
+}
+
+configurations {
+    common
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentNeoForge.extendsFrom common
+}
+
+dependencies {
+    common(project(path: ':common', configuration: 'namedElements'))
+
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${rootProject.parchment_minecraft_version}:${rootProject.parchment_mappings_version}@zip")
+    }
+
+    neoForge "net.neoforged:neoforge:${rootProject.neo_version}"
+    modImplementation "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
+}
+
+processResources {
+    inputs.property "minecraft_version_min", rootProject.minecraft_version_min
+    inputs.property "minecraft_version_max", rootProject.minecraft_version_max
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand "minecraft_version_min": rootProject.minecraft_version_min,
+               "minecraft_version_max": rootProject.minecraft_version_max
+    }
+}
+
+def commonTransformed = project(':common').tasks.named('transformProductionNeoForge')
+
+tasks.named('jar', Jar) {
+    dependsOn commonTransformed
+    from commonTransformed.flatMap { it.archiveFile }.map { zipTree(it) }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.named('remapJar').configure {
+    archiveFileName = "${rootProject.mod_id}_${rootProject.minecraft_version}_neoforge+${rootProject.mod_version}.jar"
+}
