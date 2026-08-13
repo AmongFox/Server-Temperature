@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+
+license="All Rights Reserved"
+
+[[mods]]
+modId="servertemperature"
+version="1.0.0"
+displayName="Server Temperature"
+authors="AmongFox"
+icon="icon.png"
+description='''
+Adds a dynamic temperature system to Minecraft. Players have a temperature that changes based on
+dimension, climate (noise and biome), house shelter, time of day, weather, nearby blocks, state and armor.
+'''
+
+[[dependencies.servertemperature]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.248,21.2)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.servertemperature]]
+    modId="minecraft"
+    type="required"
+    versionRange="[${minecraft_version_min},${minecraft_version_max})"
+    ordering="NONE"
+    side="BOTH"
