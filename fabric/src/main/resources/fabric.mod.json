@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "servertemperature",
+  "version": "${version}",
+  "name": "Server Temperature",
+  "description": "Adds a dynamic temperature system to Minecraft. Players have a temperature that changes based on dimension, climate (noise and biome), house shelter, time of day, weather, nearby blocks, state and armor.",
+  "authors": [
+    "AmongFox"
+  ],
+  "license": "All Rights Reserved",
+  "icon": "assets/servertemperature/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.amongfox.servertemperature.fabric.ServerTemperature"
+    ],
+    "client": [
+      "com.amongfox.servertemperature.fabric.ServerTemperatureClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=${minecraft_version_min} <${minecraft_version_max}",
+    "java": ">=21",
+    "fabric-api": "*",
+    "architectury": ">=13.0.0"
+  }
+}

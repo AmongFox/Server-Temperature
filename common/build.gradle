@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'dev.architectury.loom'
+    id 'architectury-plugin'
+}
+
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    maven { url = "https://maven.parchmentmc.org" }
+    maven { url = "https://maven.architectury.dev" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${rootProject.parchment_minecraft_version}:${rootProject.parchment_mappings_version}@zip")
+    }
+
+    modCompileOnly "dev.architectury:architectury:${rootProject.architectury_version}"
+    compileOnly "dev.architectury:architectury-injectables:1.0.13"
+    compileOnly "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+}
