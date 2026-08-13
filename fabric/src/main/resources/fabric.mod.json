@@ -23,6 +23,6 @@
     "minecraft": ">=${minecraft_version_min} <${minecraft_version_max}",
     "java": ">=25",
     "fabric-api": "*",
-    "architectury": ">=20.0.2"
+    "architectury": ">=21.0.7"
   }
 }
