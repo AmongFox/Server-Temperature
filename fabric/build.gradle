@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'dev.architectury.loom-no-remap'
+    id 'architectury-plugin'
+    id 'maven-publish'
+}
+
+base {
+    archivesName = "${rootProject.mod_id}_${rootProject.minecraft_version}_fabric+${rootProject.mod_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+repositories {
+    maven { url = "https://maven.parchmentmc.org" }
+    maven { url = "https://maven.architectury.dev" }
+}
+
+configurations {
+    common
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentFabric.extendsFrom common
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version_min", rootProject.minecraft_version_min
+    inputs.property "minecraft_version_max", rootProject.minecraft_version_max
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+               "minecraft_version_min": rootProject.minecraft_version_min,
+               "minecraft_version_max": rootProject.minecraft_version_max
+    }
+}
+
+dependencies {
+    common(project(':common'))
+
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+    implementation "dev.architectury:architectury-fabric:${rootProject.architectury_version}"
+}
+
+def commonTransformed = project(':common').tasks.named('transformProductionFabric')
+
+tasks.named('jar', Jar) {
+    dependsOn commonTransformed
+    from commonTransformed.flatMap { it.archiveFile }.map { zipTree(it) }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveFileName = "${rootProject.mod_id}_${rootProject.minecraft_version}_fabric+${rootProject.mod_version}.jar"
+}
