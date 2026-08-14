@@ -1,51 +1,51 @@
 # 🌡️ Server Temperature
 
-Система температуры для Minecraft
+A temperature system for Minecraft
 
-Мод рассчитывает температуру каждого игрока и заставляет её влиять на выживание:
-в пустыне жарко, в тайге холодно, ночью холоднее, под крышей — комфортно. 🌍
-
----
-
-## ✨ Возможности
-
-- 🌍 **Климат** — температура мира считается из шума и биома (с учётом высоты), плавно переходит между климатами.
-- 🌙 **Время суток** — днём теплее, ночью и на рассвете холоднее.
-- 🌧️ **Погода** — дождь, снег и гроза снижают температуру.
-- 🔥 **Блоки** — костры, лава, огонь и фонари греют; лёд охлаждает.
-- 🏠 **Дом** — под крышей температура плавно стремится к комфортной (28°C). Обогреватели (печка, костёр, лава) ускоряют нагрев.
-- 🛡️ **Броня** — защищает от холода и жары, каждый предмет настраивается отдельно.
-- 💧 **Состояние** — вода и рыхлый снег охлаждают, магма и лава внутри — нагревают до максимума.
-- ❄️🔥 **Эффекты и урон** — при экстремальной температуре: замедление, утомление, огонь и урон.
-- 🔧 **Настройка** — почти всё конфигурируется через `config/servertemperature-common.toml`
+The mod calculates the temperature of every player and makes it affect survival:
+it's hot in the desert, cold in the taiga, colder at night, and comfortable under a roof. 🌍
 
 ---
 
-## ⚙️ Конфигурация
+## ✨ Features
 
-Файл: `config/servertemperature-common.toml`
-
-| Секция                   | Что настраивает                                                                        |
-|--------------------------|----------------------------------------------------------------------------------------|
-| Основная                 | Включение мода, период пересчёта, шум и биомная температура                            |
-| `модификаторы`           | Включить/выключить каждый модификатор (климат, время, погода, блоки, состояние, броня) |
-| `статическаяТемпература` | Заменить климат на фиксированную температуру (например 28°C)                           |
-| `измерения`              | Базовая температура в Незере и Энде                                                    |
-| `климат`                 | Смешивание шума с биомом, сглаживание, высота                                          |
-| `броня`                  | Защита каждого предмета брони от холода/жары                                           |
-| `дом`                    | Оптимальная температура, скорость нагрева, высота крыши, обогреватели                  |
-| `времяСуток` / `погода`  | Влияние времени суток и погоды                                                         |
-| `блоки`                  | Горячие/холодные блоки вокруг игрока                                                   |
-| `урон`                   | Урон от холода/жары и частицы при уроне                                                |
+- 🌍 **Climate** — world temperature is calculated from noise and biome (taking altitude into account), smoothly transitioning between climates.
+- 🌙 **Time of day** — warmer during the day, colder at night and at dawn.
+- 🌧️ **Weather** — rain, snow, and thunderstorms lower the temperature.
+- 🔥 **Blocks** — campfires, lava, fire, and lanterns warm you; ice cools you.
+- 🏠 **Home** — under a roof, temperature smoothly trends toward a comfortable 28°C. Heaters (furnace, campfire, lava) speed up the warming.
+- 🛡️ **Armor** — protects against cold and heat, each piece configurable individually.
+- 💧 **State** — water and powder snow cool you; magma and being inside lava heat you to the maximum.
+- ❄️🔥 **Effects and damage** — at extreme temperatures: slowness, fatigue, fire, and damage.
+- 🔧 **Configuration** — nearly everything is configurable via `config/servertemperature-common.toml`
 
 ---
 
-## 🎮 Команды
+## ⚙️ Configuration
 
-| Команда                              | Описание                                          |
-|--------------------------------------|---------------------------------------------------|
-| `/temperature debug`                 | Показать вклад каждого модификатора в температуру |
-| `/temperature set <игрок> <градусы>` | Вручную задать температуру игроку                 |
-| `/temperature reset <игрок>`         | Вернуть автоматический расчёт                     |
-| `/temperature toggle <игрок>`        | Включить/выключить температуру для игрока         |
-| `/temperature reload`                | Перезагрузить конфиг                              |
+File: `config/servertemperature-common.toml`
+
+| Section                  | What it configures                                                                   |
+|--------------------------|--------------------------------------------------------------------------------------|
+| Main                     | Mod enablement, recalculation period, noise, and biome temperature                    |
+| `modifiers`              | Enable/disable each modifier (climate, time, weather, blocks, state, armor)          |
+| `staticTemperature`      | Replace climate with a fixed temperature (e.g. 28°C)                                 |
+| `dimensions`             | Base temperature in the Nether and the End                                          |
+| `climate`                | Mixing noise with biome, smoothing, altitude                                         |
+| `armor`                  | Protection of each armor piece against cold/heat                                     |
+| `home`                   | Optimal temperature, heating rate, roof height, heaters                              |
+| `timeOfDay` / `weather`  | Effect of time of day and weather                                                    |
+| `blocks`                 | Hot/cold blocks around the player                                                    |
+| `damage`                 | Cold/heat damage and particles on damage                                            |
+
+---
+
+## 🎮 Commands
+
+| Command                              | Description                                          |
+|--------------------------------------|------------------------------------------------------|
+| `/temperature debug`                 | Show each modifier's contribution to temperature     |
+| `/temperature set <player> <degrees>`| Manually set a player's temperature                  |
+| `/temperature reset <player>`        | Return to automatic calculation                      |
+| `/temperature toggle <player>`       | Enable/disable temperature for a player              |
+| `/temperature reload`                | Reload the config                                    |
